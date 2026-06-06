@@ -2,7 +2,6 @@ from flask import (Flask, render_template, request, redirect,
                    url_for, session, flash, jsonify)
 from functools import wraps
 import os, datetime, copy
-from sqlalchemy import false
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
