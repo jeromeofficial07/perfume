@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — Aura Parfums{% endblock %}
+
+{% block content %}
+<section class="success-section">
+  <div class="success-card">
+    <div class="success-icon">🎉</div>
+    <h2>Order Confirmed!</h2>
+    <p style="color:var(--text-muted)">
+      Thank you, <strong style="color:var(--white)">{{ order.name }}</strong>.<br>
+      Your luxury fragrance is on its way.
+    </p>
+    <div class="order-id-badge">Order ID: {{ order.id }}</div>
+    <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:.5rem">
+      A confirmation has been sent to <strong style="color:var(--white)">{{ order.email }}</strong>
+    </p>
+    <p style="font-size:.85rem; color:var(--text-muted); margin-bottom:2.5rem">
+      Payment via <strong style="color:var(--white)">{{ order.payment|upper }}</strong>
+      &nbsp;·&nbsp; Total: <strong style="color:var(--gold)">₹{{ "{:,}".format(order.total) }}</strong>
+    </p>
+
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+      <a href="{{ url_for('shop') }}" class="btn btn-gold">Continue Shopping</a>
+      <a href="{{ url_for('home') }}" class="btn btn-outline">Go to Home</a>
+    </div>
+
+    <div style="margin-top:2.5rem; padding:1.2rem; background:var(--charcoal);
+                border-radius:var(--radius); border:1px solid var(--mid)">
+      <p style="font-size:.8rem; color:var(--text-muted); line-height:1.9">
+        📦 Expected delivery: <strong style="color:var(--text)">3–5 business days</strong><br>
+        📞 Support: <strong style="color:var(--text)">1800-AURA-01</strong><br>
+        ✉️ <strong style="color:var(--text)">support@auraparfums.com</strong>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

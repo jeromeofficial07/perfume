@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}About Us — Aura Parfums{% endblock %}
+
+{% block content %}
+
+<!-- About Hero -->
+<div class="about-hero">
+  <div style="max-width:600px">
+    <p class="section-label">Our Story</p>
+    <h1>Passion Distilled<br>into <em style="color:var(--gold);font-style:italic">Every Drop</em></h1>
+    <div class="gold-line"></div>
+    <p style="color:var(--text-muted); margin-top:1rem; font-size:1.05rem">
+      Born in 2018 from a love of rare ingredients and artisan craft — Aura Parfums creates fragrances that live in memory.
+    </p>
+  </div>
+</div>
+
+<!-- Story Section -->
+<section class="section">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center" class="story-grid">
+    <div>
+      <p class="section-label">The Beginning</p>
+      <h2>Where Every Scent Starts</h2>
+      <div class="gold-line"></div>
+      <p style="color:var(--text-muted); margin-top:1.2rem; margin-bottom:1rem">
+        Aura Parfums began with a single idea: that fragrance is the most intimate form of art. Our founder, Priya Nair, trained in Grasse, France — the perfume capital of the world — and returned to India with a vision to bridge world-class perfumery with the richness of Eastern ingredients.
+      </p>
+      <p style="color:var(--text-muted)">
+        Today we work with over 40 rare botanical sources across 18 countries, partnering only with ethical, sustainable suppliers who share our commitment to quality.
+      </p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem">
+      {% for num, label in [('40+','Rare Ingredients'),('8','Master Perfumers'),('500+','Unique Formulas'),('2018','Founded')] %}
+      <div style="background:var(--dark); border:1px solid rgba(201,169,110,.12); border-radius:6px;
+                  padding:1.5rem; text-align:center">
+        <div style="font-family:'Cormorant Garamond',serif; font-size:2.2rem; color:var(--gold)">{{ num }}</div>
+        <div style="font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; color:var(--text-muted)">{{ label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Values -->
+<section class="section" style="background:var(--dark); border-top:1px solid rgba(201,169,110,.08)">
+  <div class="section-header center">
+    <p class="section-label">What We Stand For</p>
+    <h2>Our Values</h2>
+    <div class="gold-line center"></div>
+  </div>
+  <div class="values-grid">
+    {% for icon, title, text in [
+      ('🌿','Sustainability','We source sustainably, package responsibly, and are committed to carbon-neutral operations by 2026.'),
+      ('🤝','Fair Trade','Every supplier is vetted for fair wages, safe conditions, and ethical harvesting practices.'),
+      ('🔬','Innovation','Our lab blends modern aromachemistry with ancient traditions to create truly original scents.'),
+      ('💎','Authenticity','No shortcuts, no synthetics masking as naturals. Just honest, beautiful perfumery.'),
+    ] %}
+    <div class="value-card">
+      <div class="value-icon">{{ icon }}</div>
+      <h4>{{ title }}</h4>
+      <p>{{ text }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Team -->
+<section class="section">
+  <div class="section-header center">
+    <p class="section-label">The Makers</p>
+    <h2>Meet Our Team</h2>
+    <div class="gold-line center"></div>
+  </div>
+  <div class="team-grid">
+    {% for emoji, name, role in [
+      ('👩','Priya Nair','Founder & Lead Nose'),
+      ('👨','Arjun Mehta','Head of Sourcing'),
+      ('👩','Leila Hassan','Senior Perfumer'),
+      ('👨','Rohan Das','Creative Director'),
+    ] %}
+    <div class="team-card">
+      <div class="team-avatar">{{ emoji }}</div>
+      <h4>{{ name }}</h4>
+      <p>{{ role }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="text-align:center; padding:5rem 5%; background:var(--dark);
+               border-top:1px solid rgba(201,169,110,.1)">
+  <p class="section-label">Experience the Difference</p>
+  <h2 style="margin-bottom:.75rem">Find Your Signature Scent</h2>
+  <div class="gold-line center"></div>
+  <p style="color:var(--text-muted); max-width:480px; margin:1rem auto 2.5rem">
+    Every great fragrance begins with curiosity. Explore our collection and discover the one that was made for you.
+  </p>
+  <a href="{{ url_for('shop') }}" class="btn btn-gold" style="font-size:.9rem; padding:1rem 2.5rem">
+    Shop the Collection
+  </a>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<style>
+@media (max-width:768px) {
+  .story-grid { grid-template-columns: 1fr !important; gap:2.5rem !important; }
+}
+</style>
+{% endblock %}

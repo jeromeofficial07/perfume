@@ -1,0 +1,127 @@
+{% extends "admin/base.html" %} {% block title %}Products — Admin{% endblock %} {% block page_title %}Products{% endblock %} {% block breadcrumb %} › All Products{% endblock %} {% block content %}
+
+<div class="ph">
+    <div>
+        <h1>🌹 All Products</h1>
+        <p>{{ products|length }} product{% if products|length != 1 %}s{% endif %} found</p>
+    </div>
+    <a href="{{ url_for('admin_add_product') }}" class="btn btn-gold">➕ Add New Product</a>
+</div>
+
+<!-- Filter Bar -->
+<form method="GET" action="{{ url_for('admin_products') }}">
+    <div class="filter-bar">
+
+        <input type="text" name="search" class="fi-input" value="{{ search }}" placeholder="🔍 Search by name or brand…">
+
+        <a href="{{ url_for('admin_products', category='all', search=search) }}" class="fi-pill {% if selected_cat == 'all' %}on{% endif %}">All</a> {% for cat in categories %} {% if cat != 'all' %}
+        <a href="{{ url_for('admin_products', category=cat, search=search) }}" class="fi-pill {% if selected_cat == cat %}on{% endif %}">
+          {{ cat|capitalize }}
+        </a> {% endif %} {% endfor %}
+
+        <button type="submit" class="btn btn-outline btn-sm">Filter</button> {% if search or selected_cat != 'all' %}
+        <a href="{{ url_for('admin_products') }}" class="btn btn-outline btn-sm">✕ Clear</a> {% endif %}
+
+    </div>
+</form>
+
+<!-- Products Table -->
+<div class="card">
+    <div class="tbl-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-img">Img</th>
+                    <th>Product</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Rating</th>
+                    <th>Badge</th>
+                    <th class="th-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for p in products %}
+                <tr>
+
+                    <td>
+                        <img src="{{ p.image }}" class="p-thumb" alt="{{ p.name }}">
+                    </td>
+
+                    <td>
+                        <div class="prod-name">{{ p.name }}</div>
+                        <div class="prod-meta">{{ p.size }} · {{ p.gender|capitalize }}</div>
+                    </td>
+
+                    <td class="prod-brand">{{ p.brand }}</td>
+
+                    <td>
+                        <span class="badge b-gold">{{ p.category|capitalize }}</span>
+                    </td>
+
+                    <td>
+                        <div class="td-price">₹{{ "{:,}".format(p.price) }}</div>
+                        <div class="td-mrp">₹{{ "{:,}".format(p.original_price) }}</div>
+                    </td>
+
+                    <td>
+                        {% if p.stock
+                        <=10 %} <span class="badge b-low">{{ p.stock }} ⚠️</span>
+                            {% elif p.stock
+                            <=20 %} <span class="b-warning">{{ p.stock }}</span>
+                                {% else %}
+                                <span class="badge b-ok">{{ p.stock }}</span> {% endif %}
+                    </td>
+                    <td>
+                        <div class="td-rating">★ {{ p.rating }}</div>
+                        <div class="td-sub">({{ p.reviews }})</div>
+                    </td>
+
+                    <td>
+                        {% if p.badge %}
+                        <span class="badge b-gold">{{ p.badge }}</span> {% else %}
+                        <span class="b-none">—</span> {% endif %}
+                    </td>
+
+                    <td class="td-right">
+                        <div class="row-actions">
+                            <a href="{{ url_for('product_detail', pid=p.id) }}" target="_blank" class="btn btn-outline btn-sm" title="View on site">👁</a>
+                            <a href="{{ url_for('admin_edit_product', pid=p.id) }}" class="btn btn-outline btn-sm">✏️ Edit</a>
+                            <form action="{{ url_for('admin_delete_product', pid=p.id) }}" method="POST" data-name="{{ p.name }}" class="delete-form">
+                                <button type="submit" class="btn btn-danger btn-sm">🗑</button>
+                            </form>
+                        </div>
+                    </td>
+
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="9" class="prod-empty">
+                        <div class="prod-empty-icon">🌹</div>
+                        No products found.
+                        <a href="{{ url_for('admin_add_product') }}" class="prod-empty-link">Add one?</a>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %} {% block scripts %}
+<script>
+    document.querySelectorAll('.delete-form').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            var name = form.getAttribute('data-name');
+            if (!confirm('Delete "' + name + '"? This cannot be undone.')) {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+{% endblock %}

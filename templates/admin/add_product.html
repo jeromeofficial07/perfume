@@ -1,0 +1,260 @@
+{% extends "admin/base.html" %} {% block title %}Add Product — Admin{% endblock %} {% block page_title %}Add Product{% endblock %} {% block breadcrumb %} › <a href="{{ url_for('admin_products') }}">Products</a> › Add New{% endblock %} {% block content
+%}
+
+<div class="ph">
+    <div>
+        <h1>➕ Add New Product</h1>
+        <p>Fill in all fields and click Save to add the product to your store.</p>
+    </div>
+    <a href="{{ url_for('admin_products') }}" class="btn btn-outline">← Back to Products</a>
+</div>
+
+<form method="POST" action="{{ url_for('admin_add_product') }}" enctype="multipart/form-data">
+
+    <div class="grid-product-form">
+
+        <!-- LEFT COLUMN -->
+        <div class="col-stack">
+
+            <!-- Basic Information -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">📝 Basic Information</span>
+                </div>
+                <div class="card-body">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Product Name *</label>
+                            <input type="text" name="name" class="form-control" placeholder="e.g. Midnight Rose" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Brand *</label>
+                            <input type="text" name="brand" class="form-control" placeholder="e.g. Maison Aura" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Write a short, compelling description…"></textarea>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select name="category" class="form-select">
+                {% for cat in categories %}
+                  <option value="{{ cat }}">{{ cat|capitalize }}</option>
+                {% endfor %}
+              </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select">
+                {% for g in genders %}
+                  <option value="{{ g }}">{{ g|capitalize }}</option>
+                {% endfor %}
+              </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Size</label>
+                            <select name="size" class="form-select">
+                <option value="30ml">30ml</option>
+                <option value="50ml">50ml</option>
+                <option value="75ml">75ml</option>
+                <option value="100ml" selected>100ml</option>
+                <option value="150ml">150ml</option>
+                <option value="200ml">200ml</option>
+              </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+              Badge
+              <span class="form-label-hint">(optional — e.g. Bestseller, New, Limited)</span>
+            </label>
+                        <input type="text" name="badge" class="form-control" placeholder="Leave empty for no badge">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Pricing & Stock -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">💰 Pricing &amp; Stock</span>
+                </div>
+                <div class="card-body">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Selling Price (₹) *</label>
+                            <input type="number" name="price" class="form-control" placeholder="4999" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Original / MRP Price (₹) *</label>
+                            <input type="number" name="original_price" class="form-control" placeholder="6500" min="1" required>
+                            <div class="form-hint">Must be higher than selling price to show discount</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Stock Quantity *</label>
+                            <input type="number" name="stock" class="form-control" placeholder="50" min="0" required>
+                            <div class="form-hint">15 or fewer units shows a low-stock warning</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Rating (1.0 – 5.0)</label>
+                            <input type="number" name="rating" class="form-control" value="4.5" min="1" max="5" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Number of Reviews</label>
+                        <input type="number" name="reviews" class="form-control" value="0" min="0">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Fragrance Notes -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">🎵 Fragrance Notes</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label class="form-label">Top Notes</label>
+                            <input type="text" name="notes_top" class="form-control" placeholder="e.g. Rose, Bergamot">
+                            <div class="form-hint">First impression · 0–15 min</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Heart Notes</label>
+                            <input type="text" name="notes_heart" class="form-control" placeholder="e.g. Oud, Jasmine">
+                            <div class="form-hint">Core character · 15–60 min</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Base Notes</label>
+                            <input type="text" name="notes_base" class="form-control" placeholder="e.g. Musk, Amber">
+                            <div class="form-hint">Lasting scent · 1–8 hrs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="col-stack">
+
+            <!-- IMAGE SECTION -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">🖼️ Product Image</span>
+                </div>
+                <div class="card-body">
+
+                    <!-- Preview Box -->
+                    <div class="ep-img-wrap">
+                        <img id="imgPreview" class="ep-img hidden" src="" alt="Preview">
+                        <div id="imgPlaceholder" class="ap-placeholder">
+                            <div class="ap-placeholder-icon">🖼️</div>
+                            <div class="ap-placeholder-text">Image preview appears here</div>
+                        </div>
+                    </div>
+
+                    <!-- Choose File -->
+                    <div class="ep-upload-row">
+                        <label class="btn btn-outline ep-file-label" for="imageFile">
+              📁 Choose File
+            </label>
+                        <input type="file" id="imageFile" name="image_file" class="ep-file-input" accept="image/png, image/jpeg, image/jpg, image/gif, image/webp" onchange="handleFileSelect(this)">
+                        <span id="fileNameBadge" class="ep-file-badge hidden">No file chosen</span>
+                    </div>
+                    <div class="form-hint">PNG · JPG · GIF · WEBP · Max 5 MB</div>
+
+                    <!-- OR divider -->
+                    <div class="ep-or-divider"><span>or use an image URL instead</span></div>
+
+                    <!-- URL fallback -->
+                    <div class="form-group">
+                        <label class="form-label">Image URL</label>
+                        <input type="url" name="image_url" id="imageUrl" class="form-control" placeholder="https://images.unsplash.com/…" oninput="previewUrl(this.value)">
+                        <div class="form-hint">File upload takes priority over URL if both are provided</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="card tips-box">
+                <div class="card-body">
+                    <div class="tips-label">Quick Tips</div>
+                    <div class="tips-text">
+                        ✦ Upload a file from your computer for best quality<br> ✦ Or paste an Unsplash URL for free stock images<br> ✦ Recommended image ratio: 3:4 (portrait)<br> ✦ Set a badge to highlight special products<br> ✦ Stock at or below 15 shows
+                        a low-stock alert
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-gold btn-full-lg">
+        ✓ Save Product
+      </button>
+            <a href="{{ url_for('admin_products') }}" class="btn btn-outline btn-full">
+        Cancel
+      </a>
+
+        </div>
+
+    </div>
+</form>
+
+{% endblock %} {% block scripts %}
+<script>
+    function handleFileSelect(input) {
+        if (!input.files || !input.files[0]) return;
+        var file = input.files[0];
+        var img = document.getElementById('imgPreview');
+        var placeholder = document.getElementById('imgPlaceholder');
+        var badge = document.getElementById('fileNameBadge');
+        var urlInput = document.getElementById('imageUrl');
+
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            img.src = e.target.result;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+
+        var kb = (file.size / 1024).toFixed(1);
+        badge.textContent = '✅ ' + file.name + ' (' + kb + ' KB)';
+        badge.classList.remove('hidden');
+        urlInput.value = '';
+    }
+
+    function previewUrl(url) {
+        var img = document.getElementById('imgPreview');
+        var placeholder = document.getElementById('imgPlaceholder');
+        var badge = document.getElementById('fileNameBadge');
+        if (url) {
+            img.src = url;
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            img.onerror = function() {
+                img.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+            };
+            document.getElementById('imageFile').value = '';
+            badge.classList.add('hidden');
+        } else {
+            img.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+        }
+    }
+</script>
+{% endblock %}

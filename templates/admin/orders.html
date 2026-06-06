@@ -1,0 +1,115 @@
+{% extends "admin/base.html" %} {% block title %}Orders — Admin{% endblock %} {% block page_title %}Orders{% endblock %} {% block breadcrumb %} › All Orders{% endblock %} {% block content %}
+
+<div class="ph">
+    <div>
+        <h1>📦 All Orders</h1>
+        <p>{{ orders|length }} order{% if orders|length != 1 %}s{% endif %} found</p>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<form method="GET" action="{{ url_for('admin_orders') }}">
+    <div class="filter-bar">
+        <input type="text" name="search" class="fi-input" value="{{ search }}" placeholder="🔍 Search by Order ID, name or email…">
+
+        <a href="{{ url_for('admin_orders', search=search) }}" class="fi-pill {% if selected_status == 'all' %}on{% endif %}">All</a> {% for st in statuses %}
+        <a href="{{ url_for('admin_orders', status=st, search=search) }}" class="fi-pill {% if selected_status == st %}on{% endif %}">
+      {% if st == 'pending' %}⏳{% elif st == 'processing' %}🔄{% elif st == 'shipped' %}🚚{% elif st == 'delivered' %}✅{% else %}❌{% endif %}
+      {{ st|capitalize }}
+    </a> {% endfor %}
+
+        <button type="submit" class="btn btn-outline btn-sm">Go</button> {% if search or selected_status != 'all' %}
+        <a href="{{ url_for('admin_orders') }}" class="btn btn-outline btn-sm">✕ Clear</a> {% endif %}
+    </div>
+</form>
+
+<!-- Orders Table -->
+<div class="card">
+    <div class="tbl-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th style="text-align:right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for o in orders %}
+                <tr>
+                    <td>
+                        <span style="font-family:monospace;font-size:.78rem;color:var(--gold);font-weight:600;">
+              {{ o.id }}
+            </span>
+                    </td>
+                    <td>
+                        <div style="font-weight:500;font-size:.83rem">{{ o.name }}</div>
+                        <div style="font-size:.7rem;color:var(--muted)">{{ o.email }}</div>
+                        <div style="font-size:.68rem;color:var(--muted)">{{ o.city }}, {{ o.pincode }}</div>
+                    </td>
+                    <td style="color:var(--text2);font-size:.8rem;">{{ o.date }}</td>
+                    <td>
+                        <div style="font-size:.78rem;color:var(--text2);">
+                            {% for item in o['items'] %}
+                            <div>{{ item.name }} × {{ item.qty }}</div>
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge b-gold">
+              {% if o.payment == 'upi' %}📱 UPI
+              {% elif o.payment == 'card' %}💳 Card
+              {% elif o.payment == 'cod' %}💵 COD
+              {% elif o.payment == 'netbanking' %}🏦 Netbanking
+              {% else %}{{ o.payment|upper }}
+              {% endif %}
+            </span>
+                    </td>
+                    <td>
+                        <span style="font-weight:600;font-size:.88rem">₹{{ "{:,}".format(o.total) }}</span>
+                    </td>
+                    <td>
+                        <span class="badge b-{{ o.status }}">
+              {% if o.status == 'pending' %}⏳{% elif o.status == 'processing' %}🔄
+              {% elif o.status == 'shipped' %}🚚{% elif o.status == 'delivered' %}✅
+              {% else %}❌{% endif %}
+              {{ o.status|capitalize }}
+            </span>
+                    </td>
+                    <td style="text-align:right">
+                        <a href="{{ url_for('admin_order_detail', order_id=o.id) }}" class="btn btn-outline btn-sm">
+              View →
+            </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align:center;padding:3rem;color:var(--muted);">
+                        <div style="font-size:2rem;margin-bottom:.75rem;opacity:.3">📦</div>
+                        No orders found matching your filters.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Summary Footer -->
+    {% if orders %}
+    <div style="padding:.9rem 1.2rem;border-top:1px solid var(--border);display:flex;gap:2rem;flex-wrap:wrap;">
+        <span style="font-size:.75rem;color:var(--muted);">
+      Showing <strong style="color:var(--text)">{{ orders|length }}</strong> orders
+    </span>
+        <span style="font-size:.75rem;color:var(--muted);">
+      Total value: <strong style="color:var(--gold)">₹{{ "{:,}".format(orders|sum(attribute='total')) }}</strong>
+    </span>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

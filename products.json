@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "name": "Midnight Rose",
+    "brand": "Maison Aura",
+    "price": 4999,
+    "original_price": 6500,
+    "category": "floral",
+    "gender": "women",
+    "size": "100ml",
+    "rating": 4.8,
+    "reviews": 128,
+    "badge": "Bestseller",
+    "stock": 45,
+    "description": "A luxurious blend of Bulgarian rose, oud wood, and dark musk.",
+    "notes": {
+      "top": "Bulgarian Rose, Saffron",
+      "heart": "Oud, Jasmine",
+      "base": "Dark Musk, Amber"
+    },
+    "image": "/static/uploads/product_1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Sahara Dusk",
+    "brand": "Maison Aura",
+    "price": 5499,
+    "original_price": 7000,
+    "category": "woody",
+    "gender": "men",
+    "size": "100ml",
+    "rating": 4.7,
+    "reviews": 94,
+    "badge": "New",
+    "stock": 30,
+    "description": "Desert warmth meets cool evening air. Sandalwood, vetiver, and citrus.",
+    "notes": {
+      "top": "Bergamot, Cardamom",
+      "heart": "Sandalwood, Vetiver",
+      "base": "Cedarwood, White Musk"
+    },
+    "image": "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=600&q=80"
+  },
+  {
+    "id": 3,
+    "name": "Velvet Oud",
+    "brand": "Noir Essence",
+    "price": 7999,
+    "original_price": 9500,
+    "category": "oriental",
+    "gender": "unisex",
+    "size": "75ml",
+    "rating": 4.9,
+    "reviews": 211,
+    "badge": "Luxury",
+    "stock": 12,
+    "description": "The king of orientals. Pure oud sourced from Assam wrapped in velvet rose.",
+    "notes": {
+      "top": "Rose, Pink Pepper",
+      "heart": "Oud, Patchouli",
+      "base": "Vanilla, Benzoin"
+    },
+    "image": "https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=600&q=80"
+  },
+  {
+    "id": 4,
+    "name": "Coastal Breeze",
+    "brand": "Aqua Viva",
+    "price": 3499,
+    "original_price": 4500,
+    "category": "fresh",
+    "gender": "unisex",
+    "size": "100ml",
+    "rating": 4.5,
+    "reviews": 76,
+    "badge": "unique",
+    "stock": 60,
+    "description": "Clean ocean air, sea salt, and driftwood. Light, effortless, unforgettable.",
+    "notes": {
+      "top": "Sea Salt, Citrus",
+      "heart": "Aquatic Lotus, Cyclamen",
+      "base": "Driftwood, Musk"
+    },
+    "image": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80"
+  },
+  {
+    "id": 5,
+    "name": "Golden Amber",
+    "brand": "Noir Essence",
+    "price": 6299,
+    "original_price": 8000,
+    "category": "oriental",
+    "gender": "women",
+    "size": "50ml",
+    "rating": 4.6,
+    "reviews": 153,
+    "badge": "Limited",
+    "stock": 8,
+    "description": "Rich, resinous amber with ylang-ylang and creamy iris.",
+    "notes": {
+      "top": "Bergamot, Iris",
+      "heart": "Ylang-Ylang, Heliotrope",
+      "base": "Amber, Benzoin, Vanilla"
+    },
+    "image": "https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=600&q=80"
+  },
+  {
+    "id": 6,
+    "name": "Noir Tobacco",
+    "brand": "Maison Aura",
+    "price": 5999,
+    "original_price": 7200,
+    "category": "woody",
+    "gender": "men",
+    "size": "100ml",
+    "rating": 4.7,
+    "reviews": 89,
+    "badge": "",
+    "stock": 22,
+    "description": "Dark, smoky, and commanding. Cured tobacco leaf and leather.",
+    "notes": {
+      "top": "Black Pepper, Rum",
+      "heart": "Tobacco Leaf, Leather",
+      "base": "Vanilla, Oakmoss"
+    },
+    "image": "https://images.unsplash.com/photo-1590439471364-192aa70c0b53?w=600&q=80"
+  },
+  {
+    "id": 7,
+    "name": "Cherry Blossom",
+    "brand": "Aqua Viva",
+    "price": 3999,
+    "original_price": 5000,
+    "category": "floral",
+    "gender": "women",
+    "size": "100ml",
+    "rating": 4.4,
+    "reviews": 62,
+    "badge": "Spring",
+    "stock": 35,
+    "description": "The fleeting beauty of Japanese sakura over a soft white musk base.",
+    "notes": {
+      "top": "Cherry Blossom, Peach",
+      "heart": "Peony, Rose",
+      "base": "White Musk, Sandalwood"
+    },
+    "image": "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600&q=80"
+  },
+  {
+    "id": 8,
+    "name": "Cedar & Smoke",
+    "brand": "Noir Essence",
+    "price": 6799,
+    "original_price": 8500,
+    "category": "woody",
+    "gender": "unisex",
+    "size": "75ml",
+    "rating": 4.8,
+    "reviews": 107,
+    "badge": "",
+    "stock": 18,
+    "description": "Campfire evenings distilled into perfume. Smoky cedarwood and vetiver.",
+    "notes": {
+      "top": "Birch, Juniper",
+      "heart": "Cedarwood, Smoke",
+      "base": "Vetiver, Leather"
+    },
+    "image": "https://images.unsplash.com/photo-1563170351-be82bc888aa4?w=600&q=80"
+  }
+]

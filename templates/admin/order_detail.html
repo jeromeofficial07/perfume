@@ -1,0 +1,213 @@
+{% extends "admin/base.html" %} {% block title %}Order {{ order.id }} — Admin{% endblock %} {% block page_title %}Order Detail{% endblock %} {% block breadcrumb %} › <a href="{{ url_for('admin_orders') }}">Orders</a> › {{ order.id }}{% endblock %} {%
+block content %}
+
+<div class="ph">
+    <div>
+        <h1>📦 {{ order.id }}</h1>
+        <p>Placed on {{ order.date }} · {{ order['items']|length }} item{% if order['items']|length != 1 %}s{% endif %}
+        </p>
+    </div>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-outline">← Back to Orders</a>
+</div>
+
+<div class="grid-order-detail">
+
+    <!-- Left : Customer + Items -->
+    <div class="col-stack">
+
+        <!-- Customer Info -->
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">👤 Customer Information</span>
+            </div>
+            <div class="card-body">
+                <div class="grid-customer">
+                    <div>
+                        <div class="info-row">
+                            <span class="info-label">Full Name</span>
+                            <span class="info-val">{{ order.name }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email</span>
+                            <span class="info-val">{{ order.email }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Payment</span>
+                            <span class="info-val">
+                {% if order.payment == 'upi' %}
+                  <span class="badge b-gold">📱 UPI</span> {% elif order.payment == 'card' %}
+                            <span class="badge b-gold">💳 Card</span> {% elif order.payment == 'cod' %}
+                            <span class="badge b-gold">💵 Cash on Delivery</span> {% elif order.payment == 'netbanking' %}
+                            <span class="badge b-gold">🏦 Net Banking</span> {% else %}
+                            <span class="badge b-gold">{{ order.payment|upper }}</span> {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="info-row">
+                            <span class="info-label">Address</span>
+                            <span class="info-val">{{ order.address }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">City</span>
+                            <span class="info-val">{{ order.city }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">PIN Code</span>
+                            <span class="info-val">{{ order.pincode }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Items Table -->
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">🛒 Order Items</span>
+            </div>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th>Unit Price</th>
+                            <th>Qty</th>
+                            <th class="th-right">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order['items'] %}
+                        <tr>
+                            <td class="td-muted">{{ loop.index }}</td>
+                            <td class="td-bold">{{ item.name }}</td>
+                            <td>₹{{ "{:,}".format(item.price) }}</td>
+                            <td>× {{ item.qty }}</td>
+                            <td class="td-right td-gold">
+                                ₹{{ "{:,}".format(item.price * item.qty) }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    <tfoot>
+                        <tr class="tfoot-border">
+                            <td colspan="4" class="tfoot-label">Order Total</td>
+                            <td class="tfoot-total">₹{{ "{:,}".format(order.total) }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right : Status cards -->
+    <div class="col-stack">
+
+        <!-- Current Status — explicit classes, no Jinja in class attr -->
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">📌 Order Status</span>
+            </div>
+            <div class="card-body">
+                <div class="row-center">
+                    {% if order.status == 'pending' %}
+                    <span class="badge b-pending b-lg">⏳ Pending</span> {% elif order.status == 'processing' %}
+                    <span class="badge b-processing b-lg">🔄 Processing</span> {% elif order.status == 'shipped' %}
+                    <span class="badge b-shipped b-lg">🚚 Shipped</span> {% elif order.status == 'delivered' %}
+                    <span class="badge b-delivered b-lg">✅ Delivered</span> {% else %}
+                    <span class="badge b-cancelled b-lg">❌ Cancelled</span> {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Update Status -->
+        <div class="card update-card">
+            <div class="card-head">
+                <span class="card-title">🔄 Update Status</span>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_update_order_status', order_id=order.id) }}">
+                    <div class="form-group">
+                        <label class="form-label">New Status</label>
+                        <select name="status" class="form-select">
+              {% for st in statuses %}
+              <option value="{{ st }}"
+                      {% if st == order.status %}selected{% endif %}>
+                {% if st == 'pending' %}⏳ Pending
+                {% elif st == 'processing' %}🔄 Processing
+                {% elif st == 'shipped' %}🚚 Shipped
+                {% elif st == 'delivered' %}✅ Delivered
+                {% else %}❌ Cancelled
+                {% endif %}
+              </option>
+              {% endfor %}
+            </select>
+                    </div>
+                    <button type="submit" class="btn btn-gold btn-full">
+            ✓ Update Status
+          </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Status Timeline — pure CSS classes, zero dynamic class names -->
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">📅 Status Flow</span>
+            </div>
+            <div class="card-body">
+                {% set flow = ['pending', 'processing', 'shipped', 'delivered'] %} {% set cur = flow.index(order.status) if order.status in flow else -1 %} {% for step in flow %} {% set idx = loop.index0 %}
+
+                <div class="timeline-step {% if loop.last %}last{% endif %}">
+                    {% if idx
+                    < cur %} <div class="timeline-dot tl-done">✓</div>
+                <span class="timeline-label tl-done">{{ step|capitalize }}</span> {% elif idx == cur %}
+                <div class="timeline-dot tl-done">{{ idx + 1 }}</div>
+                <span class="timeline-label tl-current">{{ step|capitalize }}</span>
+                <span class="badge timeline-current-badge
+              {% if step == 'pending' %}b-pending
+              {% elif step == 'processing' %}b-processing
+              {% elif step == 'shipped' %}b-shipped
+              {% elif step == 'delivered' %}b-delivered
+              {% else %}b-cancelled{% endif %}">Current</span> {% else %}
+                <div class="timeline-dot">{{ idx + 1 }}</div>
+                <span class="timeline-label">{{ step|capitalize }}</span> {% endif %}
+            </div>
+
+            {% if not loop.last %}
+            <div class="timeline-connector"></div>
+            {% endif %} {% endfor %} {% if order.status == 'cancelled' %}
+            <div class="timeline-cancelled">❌ This order has been cancelled</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Payment Summary -->
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title">💰 Payment Summary</span>
+        </div>
+        <div class="card-body">
+            <div class="info-row">
+                <span class="info-label">Subtotal</span>
+                <span class="info-val">₹{{ "{:,}".format(order.total) }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Shipping</span> {% if order.total >= 4000 %}
+                <span class="info-val info-val-success">Free</span> {% else %}
+                <span class="info-val">₹199</span> {% endif %}
+            </div>
+            <div class="s-divider"></div>
+            <div class="info-row">
+                <span class="info-label-strong">Grand Total</span>
+                <span class="info-val info-val-gold">₹{{ "{:,}".format(order.total) }}</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+</div>
+
+{% endblock %}

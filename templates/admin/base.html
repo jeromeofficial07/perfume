@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin — Aura Parfums{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body>
+
+    <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+        <div class="sb-logo">
+            <div class="sb-logo-text">Aura Parfums</div>
+            <div class="sb-logo-sub">Admin Panel</div>
+        </div>
+
+        <div class="sb-section">
+            <div class="sb-label">Main</div>
+            <a href="{{ url_for('admin_dashboard') }}" class="sb-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}">
+                <span class="sb-icon">📊</span> Dashboard
+            </a>
+        </div>
+
+        <div class="sb-section">
+            <div class="sb-label">Catalogue</div>
+            <a href="{{ url_for('admin_products') }}" class="sb-link {% if request.endpoint in ['admin_products', 'admin_edit_product'] %}active{% endif %}">
+                <span class="sb-icon">🌹</span> All Products
+            </a>
+            <a href="{{ url_for('admin_add_product') }}" class="sb-link {% if request.endpoint == 'admin_add_product' %}active{% endif %}">
+                <span class="sb-icon">➕</span> Add Product
+            </a>
+        </div>
+
+        <div class="sb-section">
+            <div class="sb-label">Sales</div>
+            <a href="{{ url_for('admin_orders') }}" class="sb-link {% if request.endpoint in ['admin_orders', 'admin_order_detail'] %}active{% endif %}">
+                <span class="sb-icon">📦</span> Orders
+            </a>
+        </div>
+
+        <div class="sb-bottom">
+            <a href="{{ url_for('admin_settings') }}" class="sb-link {% if request.endpoint == 'admin_settings' %}active{% endif %}">
+                <span class="sb-icon">⚙️</span> Settings
+            </a>
+            <a href="{{ url_for('admin_logout') }}" class="sb-link">
+                <span class="sb-icon">🚪</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- ── Main Wrapper ─────────────────────────────────────────────────────── -->
+    <div class="main">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="tb-left">
+                <div class="tb-title">{% block page_title %}Dashboard{% endblock %}</div>
+                <div class="tb-crumb">
+                    <a href="{{ url_for('admin_dashboard') }}">Admin</a> {% block breadcrumb %}{% endblock %}
+                </div>
+            </div>
+            <div class="tb-right">
+                <a href="{{ url_for('home') }}" target="_blank" class="tb-site-btn">↗ View Store</a>
+                <div class="tb-user">
+                    <div class="tb-avatar">{{ (session.get('admin_user', 'A')[0])|upper }}</div>
+                    <span>{{ session.get('admin_user', 'Admin') }}</span>
+                </div>
+                <a href="{{ url_for('admin_logout') }}" class="tb-logout">Logout</a>
+            </div>
+        </header>
+
+        <!-- Flash Messages -->
+        <div class="flash-zone">
+            {% with messages = get_flashed_messages(with_categories=true) %} {% for category, message in messages %}
+            <div class="flash {{ category }}">
+                {% if category == 'success' %}✓ {% elif category == 'error' %}✕ {% else %}ℹ {% endif %} {{ message }}
+            </div>
+            {% endfor %} {% endwith %}
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-body">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

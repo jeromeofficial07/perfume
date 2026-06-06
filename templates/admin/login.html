@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Aura Parfums</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --gold: #c9a96e;
+            --bg: #0f0f0f;
+            --surface: #171717;
+            --border: rgba(255, 255, 255, .08);
+            --text: #e0e0e0;
+            --muted: #6b6b6b;
+            --error: #ef4444;
+            --success: #3ecf8e;
+            --info: #60a5fa;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: radial-gradient(ellipse at 60% 30%, rgba(201, 169, 110, .05) 0%, transparent 60%);
+        }
+        
+        .card {
+            width: 400px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2.75rem;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, .6);
+        }
+        
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            color: var(--gold);
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .sub {
+            text-align: center;
+            font-size: .68rem;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: .3rem;
+            margin-bottom: .25rem;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 1.75rem 0;
+        }
+        
+        .heading {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: .25rem;
+        }
+        
+        .subheading {
+            font-size: .78rem;
+            color: var(--muted);
+            margin-bottom: 1.75rem;
+        }
+        
+        .flash {
+            padding: .7rem 1rem;
+            border-radius: 7px;
+            font-size: .8rem;
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+        
+        .flash.error {
+            background: rgba(239, 68, 68, .1);
+            border: 1px solid rgba(239, 68, 68, .25);
+            color: var(--error);
+        }
+        
+        .flash.success {
+            background: rgba(62, 207, 142, .1);
+            border: 1px solid rgba(62, 207, 142, .25);
+            color: var(--success);
+        }
+        
+        .flash.info {
+            background: rgba(96, 165, 250, .1);
+            border: 1px solid rgba(96, 165, 250, .25);
+            color: var(--info);
+        }
+        
+        label {
+            display: block;
+            font-size: .72rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-bottom: .4rem;
+            letter-spacing: .05em;
+        }
+        
+        .input-wrap {
+            position: relative;
+            margin-bottom: 1.1rem;
+        }
+        
+        .input-wrap .icon {
+            position: absolute;
+            left: .85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: .9rem;
+            pointer-events: none;
+        }
+        
+        input {
+            width: 100%;
+            background: #1c1c1c;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: .7rem .9rem .7rem 2.4rem;
+            border-radius: 8px;
+            font-size: .85rem;
+            font-family: inherit;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, .1);
+        }
+        
+        input::placeholder {
+            color: #3a3a3a;
+        }
+        
+        .btn-login {
+            width: 100%;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            padding: .8rem;
+            border-radius: 8px;
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            letter-spacing: .05em;
+            transition: background .2s, transform .1s;
+        }
+        
+        .btn-login:hover {
+            background: #dab96e;
+        }
+        
+        .btn-login:active {
+            transform: scale(.99);
+        }
+        
+        .back {
+            text-align: center;
+            margin-top: 1.3rem;
+            font-size: .76rem;
+            color: var(--muted);
+        }
+        
+        .back a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+        
+        .hint {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #1c1c1c;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: .72rem;
+            color: var(--muted);
+            text-align: center;
+            line-height: 1.7;
+        }
+        
+        .hint strong {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="logo">Aura Parfums</div>
+        <div class="sub">Admin Panel</div>
+
+        <div class="divider"></div>
+
+        <div class="heading">Welcome back</div>
+        <div class="subheading">Sign in to manage your store</div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %} {% for category, message in messages %}
+        <div class="flash {{ category }}">
+            {% if category == 'success' %}✓{% elif category == 'error' %}✕{% else %}ℹ{% endif %} {{ message }}
+        </div>
+        {% endfor %} {% endwith %}
+
+        <form method="POST" action="{{ url_for('admin_login') }}">
+            <label>Username</label>
+            <div class="input-wrap">
+                <span class="icon">👤</span>
+                <input type="text" name="username" placeholder="Enter username" required autofocus autocomplete="username">
+            </div>
+
+            <label>Password</label>
+            <div class="input-wrap">
+                <span class="icon">🔒</span>
+                <input type="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+            </div>
+
+            <button type="submit" class="btn-login">Sign In →</button>
+        </form>
+
+        <p class="back"><a href="{{ url_for('home') }}">← Back to Store</a></p>
+
+        <div class="hint">
+            Default credentials<br>
+            <strong>Username:</strong> admin &nbsp;|&nbsp; <strong>Password:</strong> aura@2024<br> Change your password after first login in Settings
+        </div>
+    </div>
+</body>
+
+</html>

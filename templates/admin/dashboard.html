@@ -1,0 +1,169 @@
+{% extends "admin/base.html" %} {% block title %}Dashboard — Admin{% endblock %} {% block page_title %}Dashboard{% endblock %} {% block breadcrumb %} › Overview{% endblock %} {% block content %}
+
+<!-- Stat Cards -->
+<div class="stats-row">
+    <div class="stat">
+        <div class="stat-ico ico-gold">💰</div>
+        <div>
+            <div class="stat-val">₹{{ "{:,.0f}".format(total_revenue) }}</div>
+            <div class="stat-lbl">Total Revenue</div>
+        </div>
+    </div>
+    <div class="stat">
+        <div class="stat-ico ico-blue">📦</div>
+        <div>
+            <div class="stat-val">{{ total_orders }}</div>
+            <div class="stat-lbl">Total Orders</div>
+        </div>
+    </div>
+    <div class="stat">
+        <div class="stat-ico ico-orange">⏳</div>
+        <div>
+            <div class="stat-val">{{ pending_orders }}</div>
+            <div class="stat-lbl">Pending</div>
+        </div>
+    </div>
+    <div class="stat">
+        <div class="stat-ico ico-green">✅</div>
+        <div>
+            <div class="stat-val">{{ delivered }}</div>
+            <div class="stat-lbl">Delivered</div>
+        </div>
+    </div>
+    <div class="stat">
+        <div class="stat-ico ico-gold">🌹</div>
+        <div>
+            <div class="stat-val">{{ total_products }}</div>
+            <div class="stat-lbl">Products</div>
+        </div>
+    </div>
+</div>
+
+<!-- Row 1 : Recent Orders + Low Stock -->
+<div class="grid-sidebar-main">
+
+    <!-- Recent Orders -->
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title">📦 Recent Orders</span>
+            <a href="{{ url_for('admin_orders') }}" class="btn btn-outline btn-sm">View All →</a>
+        </div>
+        <div class="tbl-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in recent_orders %}
+                    <tr>
+                        <td><span class="td-mono">{{ o.id }}</span></td>
+                        <td>
+                            <div class="order-name">{{ o.name }}</div>
+                            <div class="order-email">{{ o.email }}</div>
+                        </td>
+                        <td class="td-muted">{{ o.date }}</td>
+                        <td class="td-bold">₹{{ "{:,}".format(o.total) }}</td>
+                        <td>
+                            {% if o.status == 'pending' %}
+                            <span class="badge b-pending">Pending</span> {% elif o.status == 'processing' %}
+                            <span class="badge b-processing">Processing</span> {% elif o.status == 'shipped' %}
+                            <span class="badge b-shipped">Shipped</span> {% elif o.status == 'delivered' %}
+                            <span class="badge b-delivered">Delivered</span> {% else %}
+                            <span class="badge b-cancelled">Cancelled</span> {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('admin_order_detail', order_id=o.id) }}" class="btn btn-outline btn-sm">View</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Low Stock -->
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title">⚠️ Low Stock</span>
+            <a href="{{ url_for('admin_products') }}" class="btn btn-outline btn-sm">Manage</a>
+        </div>
+        {% if low_stock %} {% for p in low_stock %}
+        <div class="low-stock-item">
+            <img src="{{ p.image }}" class="p-thumb" alt="{{ p.name }}">
+            <div class="low-stock-info">
+                <div class="low-stock-name">{{ p.name }}</div>
+                <div class="low-stock-qty">{{ p.stock }} units left</div>
+            </div>
+            <span class="badge b-low">Low</span>
+        </div>
+        {% endfor %} {% else %}
+        <div class="low-stock-empty">✅ All products well stocked</div>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- Row 2 : Top Products + Category Revenue -->
+<div class="grid-two-col">
+
+    <!-- Top Products — data-w used, JS sets --w, no style= with Jinja -->
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title">🏆 Top Products by Reviews</span>
+        </div>
+        {% for p in top_products %}
+        <div class="top-product-row">
+            <img src="{{ p.image }}" class="p-thumb" alt="{{ p.name }}">
+            <div class="top-product-info">
+                <div class="top-product-name">{{ p.name }}</div>
+                <div class="prog">
+                    <div class="prog-fill" data-w="{{ [p.reviews / 250 * 100, 100]|min|round(1) }}"></div>
+                </div>
+            </div>
+            <div class="top-product-meta">
+                <div class="top-product-rating">★ {{ p.rating }}</div>
+                <div class="top-product-reviews">{{ p.reviews }} reviews</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Revenue by Category — data-w used, JS sets --w -->
+    <div class="card">
+        <div class="card-head">
+            <span class="card-title">📊 Revenue by Category</span>
+        </div>
+        <div class="card-body">
+            {% set cat_total = cat_revenue.values()|sum %} {% for cat, rev in cat_revenue.items() %}
+            <div class="cat-row">
+                <div class="cat-row-head">
+                    <span class="cat-name">{{ cat }}</span>
+                    <span class="cat-amount">₹{{ "{:,}".format(rev) }}</span>
+                </div>
+                <div class="prog">
+                    <div class="prog-fill" data-w="{{ (rev / cat_total * 100)|round(1) }}"></div>
+                </div>
+                <div class="cat-pct">{{ (rev / cat_total * 100)|round(1) }}%</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</div>
+
+{% endblock %} {% block scripts %}
+<script>
+    /* Apply progress bar widths from data-w → CSS custom property --w
+         This keeps ALL Jinja2 expressions out of style="" attributes      */
+    document.querySelectorAll('.prog-fill[data-w]').forEach(function(el) {
+        el.style.setProperty('--w', el.getAttribute('data-w') + '%');
+    });
+</script>
+{% endblock %}

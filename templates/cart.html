@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — Aura Parfums{% endblock %}
+
+{% block content %}
+<section class="cart-section">
+  <h2 class="cart-title">Your Cart
+    <span style="font-size:1rem; color:var(--text-muted); font-family:'Jost',sans-serif; font-weight:300; margin-left:.75rem">
+      ({{ items|length }} item{% if items|length != 1 %}s{% endif %})
+    </span>
+  </h2>
+
+  {% if items %}
+  <div class="cart-layout">
+
+    <!-- Cart Items -->
+    <div class="cart-items">
+      {% for item in items %}
+      <div class="cart-item">
+        <!-- Image -->
+        <div class="cart-item-img">
+          <img src="{{ item.image }}" alt="{{ item.name }}">
+        </div>
+
+        <!-- Info -->
+        <div>
+          <p class="cart-item-brand">{{ item.brand }}</p>
+          <p class="cart-item-name">{{ item.name }}</p>
+          <p class="cart-item-price" style="margin:.3rem 0">₹{{ "{:,}".format(item.price) }} × {{ item.qty }}</p>
+          <p class="cart-subtotal">₹{{ "{:,}".format(item.subtotal) }}</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="cart-item-actions">
+          <!-- Update qty -->
+          <form action="{{ url_for('update_cart', pid=item.id) }}" method="POST">
+            <div class="qty-wrap">
+              <button type="button" class="qty-btn" data-action="minus">−</button>
+              <input type="number" name="qty" value="{{ item.qty }}" min="0" max="10" class="qty-input"
+                     onchange="this.form.submit()">
+              <button type="button" class="qty-btn" data-action="plus">+</button>
+            </div>
+            <button type="submit" style="display:none"></button>
+          </form>
+
+          <!-- Remove -->
+          <a href="{{ url_for('remove_from_cart', pid=item.id) }}" class="btn btn-danger btn-sm">Remove</a>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Clear cart -->
+      <div style="margin-top:1.5rem">
+        <a href="{{ url_for('clear_cart') }}" class="btn btn-dark btn-sm"
+           onclick="return confirm('Clear entire cart?')">🗑 Clear Cart</a>
+        <a href="{{ url_for('shop') }}" class="btn btn-dark btn-sm" style="margin-left:.75rem">← Continue Shopping</a>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+
+      {% for item in items %}
+      <div class="summary-row">
+        <span>{{ item.name }} × {{ item.qty }}</span>
+        <span>₹{{ "{:,}".format(item.subtotal) }}</span>
+      </div>
+      {% endfor %}
+
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span>{% if total >= 4000 %}<span style="color:var(--success)">Free</span>{% else %}₹199{% endif %}</span>
+      </div>
+
+      {% if total < 4000 %}
+      <div style="padding:.6rem .8rem; background:rgba(201,169,110,.08); border:1px solid rgba(201,169,110,.2);
+                  border-radius:var(--radius); font-size:.8rem; color:var(--gold); margin-bottom:.75rem">
+        Add ₹{{ "{:,}".format(4000 - total) }} more for free shipping!
+      </div>
+      {% endif %}
+
+      <div class="summary-total">
+        <span>Total</span>
+        <span class="total-amount">₹{{ "{:,}".format(total + (0 if total >= 4000 else 199)) }}</span>
+      </div>
+
+      <a href="{{ url_for('checkout') }}" class="btn btn-gold" style="width:100%; justify-content:center; margin-top:1.5rem">
+        Proceed to Checkout →
+      </a>
+
+      <!-- Trust signals -->
+      <div style="margin-top:1.5rem; display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap">
+        {% for icon, label in [('🔒','Secure Payment'),('↩','Easy Returns'),('📦','Fast Dispatch')] %}
+        <div style="text-align:center; font-size:.72rem; color:var(--text-muted)">
+          <div style="font-size:1.2rem">{{ icon }}</div>{{ label }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- Empty State -->
+  <div class="cart-empty">
+    <div class="icon">🛒</div>
+    <h3>Your cart is empty</h3>
+    <p style="margin-bottom:2rem">Add some fragrances to get started.</p>
+    <a href="{{ url_for('shop') }}" class="btn btn-gold">Browse Collection</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

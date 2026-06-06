@@ -1,0 +1,146 @@
+{% extends "base.html" %} {% block title %}{{ product.name }} — Aura Parfums{% endblock %} {% block content %}
+
+<section class="product-detail-section">
+
+    <!-- Breadcrumb -->
+    <nav style="margin-bottom:2.5rem; font-size:.8rem; color:var(--text-muted)">
+        <a href="{{ url_for('home') }}" style="color:var(--text-muted)">Home</a>
+        <span style="margin:0 .5rem; color:var(--mid)">›</span>
+        <a href="{{ url_for('shop') }}" style="color:var(--text-muted)">Shop</a>
+        <span style="margin:0 .5rem; color:var(--mid)">›</span>
+        <a href="{{ url_for('shop', category=product.category) }}" style="color:var(--text-muted)">{{ product.category|capitalize }}</a>
+        <span style="margin:0 .5rem; color:var(--mid)">›</span>
+        <span style="color:var(--gold)">{{ product.name }}</span>
+    </nav>
+
+    <div class="product-detail-grid">
+
+        <!-- Image Gallery -->
+        <div class="product-gallery">
+            <div class="product-main-img">
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            </div>
+            <!-- Thumbnail row (decorative) -->
+            <div style="display:flex; gap:.75rem; margin-top:.75rem">
+                {% for i in range(3) %}
+                <div class="thumb-item {% if i==0 %}thumb-active{% else %}thumb-dim{% endif %}">
+                    <img src="{{ product.image }}" alt="" style="width:100%;height:100%;object-fit:cover">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="product-info-panel fade-in">
+            <p class="brand">{{ product.brand }}</p>
+            <h1>{{ product.name }}</h1>
+            <span class="size-badge">{{ product.size }} · {{ product.category|capitalize }} · {{ product.gender|capitalize }}</span>
+
+            <!-- Rating -->
+            <div class="product-rating" style="margin-bottom:1.2rem">
+                <span class="stars" style="font-size:1.1rem">
+          {% for i in range(5) %}{% if i < product.rating|int %}★{% else %}☆{% endif %}{% endfor %}
+        </span>
+                <span style="color:var(--gold); font-size:.9rem; font-weight:500">{{ product.rating }}</span>
+                <span class="review-count">({{ product.reviews }} reviews)</span>
+            </div>
+
+            <!-- Price -->
+            <div class="product-price-row">
+                <span class="big-price">₹{{ "{:,}".format(product.price) }}</span>
+                <span class="price-original">₹{{ "{:,}".format(product.original_price) }}</span>
+                <span class="price-save">Save {{ ((1 - product.price/product.original_price)*100)|int }}%</span>
+            </div>
+
+            {% if product.badge %}
+            <div style="margin-bottom:1rem">
+                <span style="background:rgba(201,169,110,.15); border:1px solid var(--gold);
+                     color:var(--gold); padding:.3rem .9rem; border-radius:2px;
+                     font-size:.72rem; letter-spacing:.15em; text-transform:uppercase">
+          {{ product.badge }}
+        </span>
+            </div>
+            {% endif %}
+
+            <div class="gold-line"></div>
+
+            <!-- Description -->
+            <p class="product-desc">{{ product.description }}</p>
+
+            <!-- Fragrance Notes -->
+            <div style="margin-bottom:1.5rem">
+                <p class="section-label" style="margin-bottom:1rem">Fragrance Notes</p>
+                <div class="notes-grid">
+                    <div class="note-card">
+                        <p class="note-type">Top Notes</p>
+                        <p class="note-value">{{ product.notes.top }}</p>
+                    </div>
+                    <div class="note-card">
+                        <p class="note-type">Heart Notes</p>
+                        <p class="note-value">{{ product.notes.heart }}</p>
+                    </div>
+                    <div class="note-card">
+                        <p class="note-type">Base Notes</p>
+                        <p class="note-value">{{ product.notes.base }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add to Cart -->
+            <form action="{{ url_for('add_to_cart', pid=product.id) }}" method="POST">
+                <div class="qty-add">
+                    <div class="qty-wrap">
+                        <button type="button" class="qty-btn" data-action="minus">−</button>
+                        <input type="number" name="qty" value="1" min="1" max="10" class="qty-input">
+                        <button type="button" class="qty-btn" data-action="plus">+</button>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="flex:1">🛒 Add to Cart</button>
+                </div>
+            </form>
+
+            <!-- Shipping note -->
+            <div style="margin-top:1.5rem; padding:1rem; background:var(--charcoal);
+                  border-radius:var(--radius); border:1px solid var(--mid)">
+                <p style="font-size:.82rem; color:var(--text-muted); line-height:1.8">
+                    🚚 <strong style="color:var(--text)">Free shipping</strong> on orders above ₹4,000<br> 📦 Dispatched within <strong style="color:var(--text)">2–3 business days</strong><br> ↩ <strong style="color:var(--text)">30-day</strong> hassle-free
+                    returns
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    {% if related %}
+    <div style="margin-top:5rem">
+        <div class="section-header">
+            <p class="section-label">You Might Also Like</p>
+            <h2>Related Fragrances</h2>
+            <div class="gold-line"></div>
+        </div>
+        <div class="products-grid">
+            {% for p in related %}
+            <div class="product-card">
+                {% if p.badge %}
+                <span class="product-badge">{{ p.badge }}</span> {% endif %}
+                <div class="product-img-wrap">
+                    <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">
+                    <div class="product-overlay">
+                        <a href="{{ url_for('product_detail', pid=p.id) }}" class="btn btn-gold btn-sm">View Details</a>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <p class="product-brand">{{ p.brand }}</p>
+                    <h3 class="product-name"><a href="{{ url_for('product_detail', pid=p.id) }}">{{ p.name }}</a></h3>
+                    <div class="product-price">
+                        <span class="price-current">₹{{ "{:,}".format(p.price) }}</span>
+                        <span class="price-original">₹{{ "{:,}".format(p.original_price) }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

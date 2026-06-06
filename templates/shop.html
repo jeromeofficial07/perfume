@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Shop — Aura Parfums{% endblock %}
+
+{% block content %}
+
+<!-- ── Shop Hero ─────────────────────────────────────────────────────────── -->
+<div class="shop-hero">
+  <p class="section-label">Our Collection</p>
+  <h1>The Fragrance Shop</h1>
+  <p>{{ products|length }} exquisite scents crafted for the discerning nose.</p>
+</div>
+
+<!-- ── Filter Bar ─────────────────────────────────────────────────────────── -->
+<form method="GET" action="{{ url_for('shop') }}">
+  <div class="filter-bar">
+    <!-- Category -->
+    <div class="filter-group">
+      <span class="filter-label">Category</span>
+      {% for cat in categories %}
+        <a href="{{ url_for('shop', category=cat, gender=selected_gender, sort=selected_sort, search=search) }}"
+           class="filter-pill {% if selected_cat==cat %}active{% endif %}">
+          {{ cat|capitalize }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <!-- Gender -->
+    <div class="filter-group">
+      <span class="filter-label">For</span>
+      {% for g in genders %}
+        <a href="{{ url_for('shop', category=selected_cat, gender=g, sort=selected_sort, search=search) }}"
+           class="filter-pill {% if selected_gender==g %}active{% endif %}">
+          {{ g|capitalize }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="filter-divider"></div>
+
+    <!-- Sort -->
+    <div class="filter-group">
+      <span class="filter-label">Sort</span>
+      <select class="sort-select" name="sort" onchange="this.form.submit()">
+        <option value="default"    {% if selected_sort=='default'    %}selected{% endif %}>Default</option>
+        <option value="price_asc"  {% if selected_sort=='price_asc'  %}selected{% endif %}>Price: Low → High</option>
+        <option value="price_desc" {% if selected_sort=='price_desc' %}selected{% endif %}>Price: High → Low</option>
+        <option value="rating"     {% if selected_sort=='rating'     %}selected{% endif %}>Top Rated</option>
+      </select>
+    </div>
+
+    <!-- Search -->
+    <div class="filter-group" style="margin-left:auto">
+      <input type="text" name="search" value="{{ search }}" placeholder="Search…"
+             class="form-control" style="padding:.4rem .85rem; width:200px">
+      <button type="submit" class="btn btn-gold btn-sm">Go</button>
+    </div>
+
+    <span class="results-count">{{ products|length }} result{% if products|length != 1 %}s{% endif %}</span>
+  </div>
+</form>
+
+<!-- ── Products Grid ──────────────────────────────────────────────────────── -->
+<section class="section">
+  {% if products %}
+  <div class="products-grid">
+    {% for product in products %}
+    <div class="product-card">
+      {% if product.badge %}
+        <span class="product-badge">{{ product.badge }}</span>
+      {% endif %}
+      <div class="product-img-wrap">
+        <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+        <div class="product-overlay">
+          <a href="{{ url_for('product_detail', pid=product.id) }}" class="btn btn-gold btn-sm">View Details</a>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-brand">{{ product.brand }}</p>
+        <h3 class="product-name">
+          <a href="{{ url_for('product_detail', pid=product.id) }}">{{ product.name }}</a>
+        </h3>
+        <div class="product-rating">
+          <span class="stars">
+            {% for i in range(5) %}{% if i < product.rating|int %}★{% else %}☆{% endif %}{% endfor %}
+          </span>
+          <span class="review-count">({{ product.reviews }} reviews)</span>
+        </div>
+        <div class="product-price">
+          <span class="price-current">₹{{ "{:,}".format(product.price) }}</span>
+          <span class="price-original">₹{{ "{:,}".format(product.original_price) }}</span>
+          <span class="price-save">Save {{ ((1 - product.price/product.original_price)*100)|int }}%</span>
+        </div>
+        <!-- Quick add -->
+        <form action="{{ url_for('add_to_cart', pid=product.id) }}" method="POST" style="margin-top:1rem">
+          <input type="hidden" name="qty" value="1">
+          <button type="submit" class="btn btn-dark btn-sm" style="width:100%">+ Add to Cart</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div style="text-align:center; padding:5rem 1rem">
+    <div style="font-size:3rem; opacity:.3; margin-bottom:1rem">🔍</div>
+    <h3 style="color:var(--text-muted); margin-bottom:.5rem">No fragrances found</h3>
+    <p style="color:var(--text-muted); margin-bottom:2rem">Try a different filter or search term.</p>
+    <a href="{{ url_for('shop') }}" class="btn btn-outline">Clear Filters</a>
+  </div>
+  {% endif %}
+</section>
+
+{% endblock %}

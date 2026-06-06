@@ -1,0 +1,133 @@
+{% extends "admin/base.html" %} {% block title %}Settings — Admin{% endblock %} {% block page_title %}Settings{% endblock %} {% block breadcrumb %} › Settings{% endblock %} {% block content %}
+
+<div class="ph">
+    <div>
+        <h1>⚙️ Settings</h1>
+        <p>Manage your admin account and store configuration.</p>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;align-items:start;">
+
+    <!-- Left Column -->
+    <div style="display:flex;flex-direction:column;gap:1.2rem;">
+
+        <!-- Account Info -->
+        <div class="card">
+            <div class="card-head"><span class="card-title">👤 Account Information</span></div>
+            <div class="card-body">
+                <div style="display:flex;align-items:center;gap:1rem;padding:.5rem 0 1.5rem;">
+                    <div style="width:56px;height:56px;background:rgba(201,169,110,.12);border:2px solid rgba(201,169,110,.3);
+                      border-radius:50%;display:flex;align-items:center;justify-content:center;
+                      font-size:1.5rem;color:var(--gold);font-weight:700;">
+                        {{ username[0]|upper }}
+                    </div>
+                    <div>
+                        <div style="font-size:1rem;font-weight:600;color:var(--text)">{{ username }}</div>
+                        <div style="font-size:.75rem;color:var(--muted)">Administrator · Full Access</div>
+                    </div>
+                </div>
+                <div class="s-divider"></div>
+                <div class="info-row" style="margin-top:1rem;"><span class="info-label">Username</span><span class="info-val">{{ username }}</span></div>
+                <div class="info-row"><span class="info-label">Role</span><span class="info-val"><span class="badge b-gold">Super Admin</span></span>
+                </div>
+                <div class="info-row"><span class="info-label">Total Products</span><span class="info-val">{{ total_products }}</span></div>
+                <div class="info-row"><span class="info-label">Total Orders</span><span class="info-val">{{ total_orders }}</span></div>
+            </div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card">
+            <div class="card-head"><span class="card-title">🔒 Change Password</span></div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_settings') }}">
+                    <input type="hidden" name="action" value="change_password">
+
+                    <div class="form-group">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" name="current_password" class="form-control" placeholder="Enter current password" required autocomplete="current-password">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">New Password</label>
+                        <input type="password" name="new_password" class="form-control" placeholder="Enter new password (min 6 chars)" required autocomplete="new-password" minlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Confirm New Password</label>
+                        <input type="password" name="confirm_password" class="form-control" placeholder="Re-enter new password" required autocomplete="new-password">
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center;">
+            🔒 Update Password
+          </button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Right Column -->
+    <div style="display:flex;flex-direction:column;gap:1.2rem;">
+
+        <!-- Store Overview -->
+        <div class="card">
+            <div class="card-head"><span class="card-title">🌹 Store Overview</span></div>
+            <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem;">
+                    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;">
+                        <div style="font-size:1.8rem;font-weight:700;color:var(--gold)">{{ total_products }}</div>
+                        <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;">Products</div>
+                    </div>
+                    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;">
+                        <div style="font-size:1.8rem;font-weight:700;color:var(--gold)">{{ total_orders }}</div>
+                        <div style="font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:2px;">Orders</div>
+                    </div>
+                </div>
+                <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+                    <div style="font-size:.72rem;color:var(--muted);margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.1em;">Quick Links</div>
+                    <div style="display:flex;flex-direction:column;gap:.4rem;">
+                        <a href="{{ url_for('admin_products') }}" class="btn btn-outline btn-sm" style="justify-content:flex-start;">🌹 Manage Products</a>
+                        <a href="{{ url_for('admin_orders') }}" class="btn btn-outline btn-sm" style="justify-content:flex-start;">📦 Manage Orders</a>
+                        <a href="{{ url_for('home') }}" target="_blank" class="btn btn-outline btn-sm" style="justify-content:flex-start;">↗ View Live Store</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Tips -->
+        <div class="card" style="background:rgba(201,169,110,.04);border-color:var(--gold-border);">
+            <div class="card-head" style="border-color:var(--gold-border);">
+                <span class="card-title" style="color:var(--gold);">🛡️ Security Tips</span>
+            </div>
+            <div class="card-body">
+                <ul style="list-style:none;display:flex;flex-direction:column;gap:.65rem;">
+                    {% for tip in [ 'Change the default password immediately after first login.', 'Use a strong password with letters, numbers and symbols.', 'Never share your admin credentials with anyone.', 'The admin panel is only accessible at /admin/login.', 'Log out
+                    when done, especially on shared computers.', ] %}
+                    <li style="font-size:.78rem;color:var(--text2);display:flex;gap:.55rem;align-items:flex-start;">
+                        <span style="color:var(--gold);flex-shrink:0;">✦</span> {{ tip }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="card" style="border-color:rgba(239,68,68,.2);">
+            <div class="card-head" style="border-color:rgba(239,68,68,.15);">
+                <span class="card-title" style="color:var(--error);">⚠️ Danger Zone</span>
+            </div>
+            <div class="card-body">
+                <p style="font-size:.78rem;color:var(--muted);margin-bottom:1rem;">
+                    Logging out will end your admin session. You will need to sign in again to access the panel.
+                </p>
+                <a href="{{ url_for('admin_logout') }}" class="btn btn-danger" style="width:100%;justify-content:center;">
+          🚪 Logout of Admin Panel
+        </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends "base.html" %} {% block title %}Aura Parfums — Luxury Fragrances{% endblock %} {% block content %}
+
+<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-content">
+        <p class="hero-eyebrow">✦ New Collection 2026</p>
+        <h1>The Art of <em>Scent</em>,<br>Redefined.</h1>
+        <p>Rare ingredients. Master perfumers. Fragrances that become your second skin — bold, intimate, unforgettable.</p>
+        <div class="hero-actions">
+            <a href="{{ url_for('shop') }}" class="btn btn-gold">Explore Collection</a>
+            <a href="{{ url_for('about') }}" class="btn btn-outline">Our Story</a>
+        </div>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ── Marquee Strip ─────────────────────────────────────────────────────── -->
+<div class="featured-strip">
+    <div class="strip-track">
+        <span class="strip-item">Free Shipping over ₹4000 <span>✦</span></span>
+        <span class="strip-item">Authentic Luxury Fragrances <span>✦</span></span>
+        <span class="strip-item">Easy 30-Day Returns <span>✦</span></span>
+        <span class="strip-item">Exclusive Collections <span>✦</span></span>
+        <span class="strip-item">Free Shipping over ₹4000 <span>✦</span></span>
+        <span class="strip-item">Authentic Luxury Fragrances <span>✦</span></span>
+        <span class="strip-item">Easy 30-Day Returns <span>✦</span></span>
+        <span class="strip-item">Exclusive Collections <span>✦</span></span>
+    </div>
+</div>
+
+<!-- ── Featured Products ─────────────────────────────────────────────────── -->
+<section class="section">
+    <div class="section-header">
+        <p class="section-label">Curated Selection</p>
+        <h2>Featured Fragrances</h2>
+        <div class="gold-line"></div>
+        <p style="color:var(--text-muted); max-width:480px; margin-top:.75rem">
+            Handpicked by our master perfumers — the finest scents of the season.
+        </p>
+    </div>
+
+    <div class="products-grid">
+        {% for product in featured %}
+        <div class="product-card">
+            {% if product.badge %}
+            <span class="product-badge">{{ product.badge }}</span> {% endif %}
+            <div class="product-img-wrap">
+                <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+                <div class="product-overlay">
+                    <a href="{{ url_for('product_detail', pid=product.id) }}" class="btn btn-gold btn-sm">View Details</a>
+                </div>
+            </div>
+            <div class="product-info">
+                <p class="product-brand">{{ product.brand }}</p>
+                <h3 class="product-name">
+                    <a href="{{ url_for('product_detail', pid=product.id) }}">{{ product.name }}</a>
+                </h3>
+                <div class="product-rating">
+                    <span class="stars">{% for i in range(5) %}{% if i < product.rating|int %}★{% else %}☆{% endif %}{% endfor %}</span>
+                    <span class="review-count">({{ product.reviews }})</span>
+                </div>
+                <div class="product-price">
+                    <span class="price-current">₹{{ "{:,}".format(product.price) }}</span>
+                    <span class="price-original">₹{{ "{:,}".format(product.original_price) }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align:center; margin-top:3rem">
+        <a href="{{ url_for('shop') }}" class="btn btn-outline">View All Fragrances →</a>
+    </div>
+</section>
+
+<!-- ── Bestseller Banner ──────────────────────────────────────────────────── -->
+<section class="bestseller-section">
+    <div class="bestseller-img">
+        <img src="{{ bestseller.image }}" alt="{{ bestseller.name }}">
+    </div>
+    <div class="bestseller-content">
+        <div class="bestseller-inner">
+            <p class="section-label">✦ Bestseller</p>
+            <h2>{{ bestseller.name }}</h2>
+            <div class="gold-line"></div>
+            <p>{{ bestseller.description }}</p>
+            <div class="bestseller-price">₹{{ "{:,}".format(bestseller.price) }}</div>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap">
+                <a href="{{ url_for('product_detail', pid=bestseller.id) }}" class="btn btn-gold">Shop Now</a>
+                <form action="{{ url_for('add_to_cart', pid=bestseller.id) }}" method="POST" style="display:inline">
+                    <input type="hidden" name="qty" value="1">
+                    <button type="submit" class="btn btn-outline">Add to Cart</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Category Quick Links ──────────────────────────────────────────────── -->
+<section class="section">
+    <div class="section-header center">
+        <p class="section-label">Explore by Category</p>
+        <h2>Find Your Signature Scent</h2>
+        <div class="gold-line center"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem">
+        {% set categories = [ ('floral', '🌸', 'Floral', 'Rose, Jasmine & Peony'), ('woody', '🌲', 'Woody', 'Cedar, Oud & Vetiver'), ('oriental', '🔥', 'Oriental', 'Amber, Spice & Incense'), ('fresh', '💧', 'Fresh', 'Citrus, Aquatic & Green'), ] %} {% for cat,
+        icon, label, sub in categories %}
+        <a href="{{ url_for('shop', category=cat) }}" style="display:block; background:var(--dark); border:1px solid rgba(255,255,255,.05);
+              border-radius:6px; padding:2rem; text-align:center; transition:.35s ease;
+              text-decoration:none;" onmouseover="this.style.borderColor='rgba(201,169,110,.3)'; this.style.transform='translateY(-4px)'" onmouseout="this.style.borderColor='rgba(255,255,255,.05)'; this.style.transform='translateY(0)'">
+            <div style="font-size:2.5rem; margin-bottom:1rem">{{ icon }}</div>
+            <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.3rem; color:var(--white); margin-bottom:.3rem">{{ label }}</h4>
+            <p style="font-size:.82rem; color:var(--text-muted)">{{ sub }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ── Why Us ─────────────────────────────────────────────────────────────── -->
+<section class="section" style="background:var(--dark); border-top:1px solid rgba(201,169,110,.08)">
+    <div class="section-header center">
+        <p class="section-label">Why Aura Parfums</p>
+        <h2>Crafted with Intention</h2>
+        <div class="gold-line center"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2.5rem; text-align:center">
+        {% for icon, title, text in [ ('🌿','Ethically Sourced','Every ingredient is responsibly harvested from trusted suppliers around the world.'), ('🧪','Master Perfumers','Our fragrances are crafted by Grasse-trained nose artists with decades of expertise.'),
+        ('📦','Premium Packaging','Each bottle arrives in a handcrafted gift box, ready to make an impression.'), ('↩','30-Day Returns','Not in love? Return any unopened bottle within 30 days, no questions asked.'), ] %}
+        <div>
+            <div style="font-size:2.2rem; margin-bottom:1rem">{{ icon }}</div>
+            <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--white); margin-bottom:.5rem">{{ title }}</h4>
+            <p style="font-size:.85rem; color:var(--text-muted)">{{ text }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ── All Products Preview ───────────────────────────────────────────────── -->
+<section class="section">
+    <div class="section-header">
+        <p class="section-label">The Full Range</p>
+        <h2>All Fragrances</h2>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            {% if product.badge %}
+            <span class="product-badge">{{ product.badge }}</span> {% endif %}
+            <div class="product-img-wrap">
+                <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+                <div class="product-overlay">
+                    <a href="{{ url_for('product_detail', pid=product.id) }}" class="btn btn-gold btn-sm">Quick View</a>
+                </div>
+            </div>
+            <div class="product-info">
+                <p class="product-brand">{{ product.brand }}</p>
+                <h3 class="product-name">
+                    <a href="{{ url_for('product_detail', pid=product.id) }}">{{ product.name }}</a>
+                </h3>
+                <div class="product-rating">
+                    <span class="stars">{% for i in range(5) %}{% if i < product.rating|int %}★{% else %}☆{% endif %}{% endfor %}</span>
+                    <span class="review-count">({{ product.reviews }})</span>
+                </div>
+                <div class="product-price">
+                    <span class="price-current">₹{{ "{:,}".format(product.price) }}</span>
+                    <span class="price-original">₹{{ "{:,}".format(product.original_price) }}</span>
+                    <span class="price-save">Save {{ ((1 - product.price/product.original_price)*100)|int }}%</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

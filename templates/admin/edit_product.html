@@ -1,0 +1,324 @@
+{% extends "admin/base.html" %} {% block title %}Edit {{ product.name }} — Admin{% endblock %} {% block page_title %}Edit Product{% endblock %} {% block breadcrumb %} › <a href="{{ url_for('admin_products') }}">Products</a> › Edit{% endblock %} {% block
+content %}
+
+<div class="ph">
+    <div>
+        <h1>✏️ Edit: {{ product.name }}</h1>
+        <p>ID #{{ product.id }}</p>
+    </div>
+    <div class="ph-actions">
+        <a href="{{ url_for('product_detail', pid=product.id) }}" target="_blank" class="btn btn-outline">↗ View on Site</a>
+        <a href="{{ url_for('admin_products') }}" class="btn btn-outline">← Back</a>
+    </div>
+</div>
+
+<form method="POST" action="{{ url_for('admin_edit_product', pid=product.id) }}" enctype="multipart/form-data">
+
+    <div class="grid-product-form">
+
+        <!-- ══════════════════════════════════════════
+         LEFT COLUMN — all text fields
+    ══════════════════════════════════════════ -->
+        <div class="col-stack">
+
+            <!-- Basic Info -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">📝 Basic Information</span>
+                </div>
+                <div class="card-body">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Product Name *</label>
+                            <input type="text" name="name" class="form-control" value="{{ product.name }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Brand *</label>
+                            <input type="text" name="brand" class="form-control" value="{{ product.brand }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="3">{{ product.description }}</textarea>
+                    </div>
+
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select name="category" class="form-select">
+                {% for cat in categories %}
+                  <option value="{{ cat }}"
+                    {% if cat == product.category %}selected{% endif %}>
+                    {{ cat|capitalize }}
+                  </option>
+                {% endfor %}
+              </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select name="gender" class="form-select">
+                {% for g in genders %}
+                  <option value="{{ g }}"
+                    {% if g == product.gender %}selected{% endif %}>
+                    {{ g|capitalize }}
+                  </option>
+                {% endfor %}
+              </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Size</label>
+                            <select name="size" class="form-select">
+                {% for s in ['30ml','50ml','75ml','100ml','150ml','200ml'] %}
+                  <option value="{{ s }}"
+                    {% if s == product.size %}selected{% endif %}>{{ s }}</option>
+                {% endfor %}
+              </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+              Badge
+              <span class="form-label-hint">(optional — e.g. Bestseller, New, Limited)</span>
+            </label>
+                        <input type="text" name="badge" class="form-control" value="{{ product.badge }}" placeholder="Leave empty for no badge">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Pricing & Stock -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">💰 Pricing &amp; Stock</span>
+                </div>
+                <div class="card-body">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Selling Price (₹) *</label>
+                            <input type="number" name="price" class="form-control" value="{{ product.price }}" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Original / MRP (₹) *</label>
+                            <input type="number" name="original_price" class="form-control" value="{{ product.original_price }}" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Stock Quantity *</label>
+                            <input type="number" name="stock" class="form-control" value="{{ product.stock }}" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Rating (1.0 – 5.0)</label>
+                            <input type="number" name="rating" class="form-control" value="{{ product.rating }}" min="1" max="5" step="0.1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Number of Reviews</label>
+                        <input type="number" name="reviews" class="form-control" value="{{ product.reviews }}" min="0">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Fragrance Notes -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">🎵 Fragrance Notes</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label class="form-label">Top Notes</label>
+                            <input type="text" name="notes_top" class="form-control" value="{{ product.notes.top }}" placeholder="e.g. Rose, Bergamot">
+                            <div class="form-hint">First impression · 0–15 min</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Heart Notes</label>
+                            <input type="text" name="notes_heart" class="form-control" value="{{ product.notes.heart }}" placeholder="e.g. Oud, Jasmine">
+                            <div class="form-hint">Core character · 15–60 min</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Base Notes</label>
+                            <input type="text" name="notes_base" class="form-control" value="{{ product.notes.base }}" placeholder="e.g. Musk, Amber">
+                            <div class="form-hint">Lasting scent · 1–8 hrs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ══════════════════════════════════════════
+         RIGHT COLUMN — image + info + actions
+    ══════════════════════════════════════════ -->
+        <div class="col-stack">
+
+            <!-- ── IMAGE SECTION ─────────────────────── -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">🖼️ Product Image</span>
+                </div>
+                <div class="card-body">
+
+                    <!-- Current image preview -->
+                    <div class="ep-img-wrap">
+                        <img id="imgPreview" class="ep-img" src="{{ product.image }}" alt="{{ product.name }}">
+                    </div>
+
+                    <!-- Choose File button -->
+                    <div class="ep-upload-row">
+                        <label class="btn btn-outline ep-file-label" for="imageFile">
+              📁 Choose File
+            </label>
+                        <input type="file" id="imageFile" name="image_file" class="ep-file-input" accept="image/png, image/jpeg, image/jpg,
+                           image/gif, image/webp" onchange="handleFileSelect(this)">
+                        <span id="fileNameBadge" class="ep-file-badge hidden">
+              No file chosen
+            </span>
+                    </div>
+                    <div class="form-hint">PNG · JPG · GIF · WEBP · Max 5 MB</div>
+
+                    <!-- Divider -->
+                    <div class="ep-or-divider">
+                        <span>or use an image URL instead</span>
+                    </div>
+
+                    <!-- URL fallback -->
+                    <div class="form-group">
+                        <label class="form-label">Image URL</label>
+                        <input type="url" name="image_url" id="imageUrl" class="form-control" value="{{ product.image }}" placeholder="https://images.unsplash.com/…" oninput="previewUrl(this.value)">
+                        <div class="form-hint">
+                            File upload takes priority over URL if both are provided
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ── CURRENT INFO ───────────────────────── -->
+            <div class="card">
+                <div class="card-head">
+                    <span class="card-title">ℹ️ Current Info</span>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="info-label">Product ID</span>
+                        <span class="info-val">#{{ product.id }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Price</span>
+                        <span class="info-val info-val-gold">
+              ₹{{ "{:,}".format(product.price) }}
+            </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Stock</span>
+                        <span class="info-val">
+              {{ product.stock }}
+              {% if product.stock <= 15 %}
+                <span class="badge b-low">Low</span> {% endif %}
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Rating</span>
+                        <span class="info-val">★ {{ product.rating }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Reviews</span>
+                        <span class="info-val">{{ product.reviews }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Category</span>
+                        <span class="info-val">{{ product.category|capitalize }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── SAVE BUTTON ────────────────────────── -->
+            <button type="submit" class="btn btn-gold btn-full-lg">
+        ✓ Save Changes
+      </button>
+            <a href="{{ url_for('admin_products') }}" class="btn btn-outline btn-full">
+        Cancel
+      </a>
+
+            <!-- ── DANGER ZONE ────────────────────────── -->
+            <div class="card danger-box">
+                <div class="card-head danger-head">
+                    <span class="card-title danger-title">⚠️ Danger Zone</span>
+                </div>
+                <div class="card-body">
+                    <p class="danger-text">
+                        Permanently deletes this product. This cannot be undone.
+                    </p>
+                    <form action="{{ url_for('admin_delete_product', pid=product.id) }}" method="POST" data-name="{{ product.name }}" class="delete-form">
+                        <button type="submit" class="btn btn-danger btn-full">
+              🗑 Delete This Product
+            </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+
+{% endblock %} {% block scripts %}
+<script>
+    /* ── File chosen → show preview + filename ───────────── */
+    function handleFileSelect(input) {
+        if (!input.files || !input.files[0]) return;
+
+        var file = input.files[0];
+        var img = document.getElementById('imgPreview');
+        var badge = document.getElementById('fileNameBadge');
+        var urlInput = document.getElementById('imageUrl');
+
+        /* Live preview using FileReader */
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+
+        /* Show filename badge */
+        var kb = (file.size / 1024).toFixed(1);
+        badge.textContent = '✅ ' + file.name + ' (' + kb + ' KB)';
+        badge.classList.remove('hidden');
+
+        /* Clear URL field so only file is used */
+        urlInput.value = '';
+    }
+
+    /* ── URL typed → show preview ────────────────────────── */
+    function previewUrl(url) {
+        var img = document.getElementById('imgPreview');
+        var badge = document.getElementById('fileNameBadge');
+        if (url) {
+            img.src = url;
+            img.onerror = function() {
+                img.src = '';
+            };
+            /* Clear file input so only URL is used */
+            document.getElementById('imageFile').value = '';
+            badge.classList.add('hidden');
+        }
+    }
+
+    /* ── Delete confirmation ──────────────────────────────── */
+    document.querySelectorAll('.delete-form').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            var name = form.getAttribute('data-name');
+            if (!confirm('Delete "' + name + '"? This is permanent and cannot be undone.')) {
+                e.preventDefault();
+            }
+        });
+    });
+</script>
+{% endblock %}
